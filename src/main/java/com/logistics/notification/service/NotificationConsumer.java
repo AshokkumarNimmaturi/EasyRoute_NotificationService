@@ -32,6 +32,8 @@ public class NotificationConsumer {
             String subject = (String) payload.get("subject");
             String body = (String) payload.get("body");
             String type = (String) payload.get("type"); // EMAIL, WHATSAPP, or BOTH
+            String templateName = (String) payload.get("template");
+            Map<String, Object> model = (Map<String, Object>) payload.get("model");
 
             // Fetch current settings from Admin Command Center (ConfigController)
             Map<String, Object> currentConfig = configController.getConfig();
@@ -39,9 +41,14 @@ public class NotificationConsumer {
             
             // Check if we should send an email
             if (emailEnabled && (type == null || type.contains("EMAIL") || type.equals("BOTH"))) {
-                if (to != null && subject != null && body != null) {
-                    System.out.println("Email master switch is ON. Dispatching email to: " + to);
-                    emailService.sendSimpleEmail(to, subject, body);
+                if (to != null && subject != null) {
+                    if (templateName != null) {
+                        System.out.println("Email master switch is ON. Dispatching Smart Template email to: " + to);
+                        emailService.sendTemplateEmail(to, subject, templateName, model);
+                    } else if (body != null) {
+                        System.out.println("Email master switch is ON. Dispatching plain-text email to: " + to);
+                        emailService.sendSimpleEmail(to, subject, body);
+                    }
                 }
             } else if (!emailEnabled) {
                 System.out.println("Email master switch is OFF. Skipping email dispatch to: " + to);

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Account Suspended</title>
+</head>
+<body style="font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f4f7fa; margin: 0; padding: 40px 0;">
+    <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+        
+        <!-- Header -->
+        <div style="background-color: #ef4444; padding: 30px; text-align: center;">
+            <h1 style="color: #ffffff; margin: 0; font-size: 26px; font-weight: 600; letter-spacing: 0.5px;">
+                🚚 EasyRoute
+            </h1>
+        </div>
+
+        <!-- Body -->
+        <div style="padding: 40px; color: #334155; line-height: 1.6; font-size: 16px;">
+            <h2 style="color: #1e293b; margin-top: 0; font-size: 20px;">Important Account Notice</h2>
+            <p>Hello,</p>
+            <p>We are writing to inform you that your EasyRoute account has been temporarily suspended.</p>
+            
+            <div style="background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 15px; margin: 25px 0; color: #991b1b; border-radius: 0 8px 8px 0;">
+                <p style="margin: 0; font-weight: 600;">Reason for Suspension:</p>
+                <p style="margin: 5px 0 0 0;" th:text="${reason}">Violation of terms</p>
+            </div>
+
+            <p>If you believe this was a mistake, or if you wish to appeal this decision, please reach out to our support team.</p>
+            
+            <div style="text-align: center; margin: 35px 0;">
+                <a href="mailto:support@easyroute.com?subject=Account%20Suspension%20Appeal" style="background-color: #3b82f6; color: #ffffff; text-decoration: none; padding: 12px 25px; border-radius: 6px; font-weight: 600; display: inline-block;">Contact Support</a>
+            </div>
+            
+            <p style="margin-bottom: 0;">Sincerely,<br><strong>The EasyRoute Trust & Safety Team</strong></p>
+        </div>
+
+        <!-- Footer -->
+        <div style="background-color: #f8fafc; padding: 25px; text-align: center; font-size: 13px; color: #64748b; border-top: 1px solid #e2e8f0;">
+            <p style="margin: 0 0 5px 0;">Need immediate assistance? Contact our support team at <a href="mailto:support@easyroute.com" style="color: #3b82f6;">support@easyroute.com</a></p>
+            <p style="margin: 0;">&copy; 2026 EasyRoute Logistics. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,10 +1,14 @@
 package com.logistics.notification.service;
 
+import jakarta.mail.internet.MimeMessage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
+import org.thymeleaf.TemplateEngine;
+import org.thymeleaf.context.Context;
+import java.util.Map;
 
 @Service
 public class EmailService {
@@ -12,21 +16,68 @@ public class EmailService {
     @Autowired
     private JavaMailSender mailSender;
 
+    @Autowired
+    private TemplateEngine templateEngine;
+
     @Value("${spring.mail.username}")
     private String fromEmail;
 
-    public void sendSimpleEmail(String to, String subject, String body) {
+    public void sendSimpleEmail(String to, String subject, String textBody) {
         try {
-            SimpleMailMessage message = new SimpleMailMessage();
-            message.setFrom(fromEmail);
-            message.setTo(to);
-            message.setSubject(subject);
-            message.setText(body);
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+            
+            helper.setFrom(fromEmail);
+            helper.setTo(to);
+            helper.setSubject(subject);
+            
+            // Convert plain text newlines to HTML line breaks
+            String htmlBody = textBody.replace("\n", "<br>");
+            
+            // Create a colourful HTML template with EasyRoute branding
+            String htmlTemplate = "<div style=\"font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);\">"
+                    + "<div style=\"background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); padding: 25px; text-align: center;\">"
+                    + "<h1 style=\"color: #ffffff; margin: 0; font-size: 28px; letter-spacing: 1px;\">🚚 EasyRoute</h1>"
+                    + "</div>"
+                    + "<div style=\"padding: 30px; background-color: #ffffff; color: #444444; line-height: 1.6; font-size: 16px;\">"
+                    + htmlBody
+                    + "</div>"
+                    + "<div style=\"background-color: #f8f9fa; padding: 20px; text-align: center; font-size: 13px; color: #777777; border-top: 1px solid #eeeeee;\">"
+                    + "<p style=\"margin: 0;\">Need help? Contact our support team at support@easyroute.com</p>"
+                    + "<p style=\"margin: 5px 0 0 0;\">&copy; 2026 EasyRoute Logistics. All rights reserved.</p>"
+                    + "</div>"
+                    + "</div>";
 
+            helper.setText(htmlTemplate, true);
             mailSender.send(message);
-            System.out.println("Email successfully sent to: " + to);
+            System.out.println("Colourful HTML email successfully sent to: " + to);
         } catch (Exception e) {
-            System.err.println("Failed to send email to " + to + ". Error: " + e.getMessage());
+            System.err.println("Failed to send HTML email to " + to + ". Error: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    public void sendTemplateEmail(String to, String subject, String templateName, Map<String, Object> model) {
+        try {
+            Context context = new Context();
+            if (model != null) {
+                context.setVariables(model);
+            }
+            
+            String htmlContent = templateEngine.process(templateName, context);
+            
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+            
+            helper.setFrom(fromEmail);
+            helper.setTo(to);
+            helper.setSubject(subject);
+            helper.setText(htmlContent, true);
+            
+            mailSender.send(message);
+            System.out.println("Thymeleaf template email '" + templateName + "' successfully sent to: " + to);
+        } catch (Exception e) {
+            System.err.println("Failed to send Thymeleaf template email to " + to + ". Error: " + e.getMessage());
             e.printStackTrace();
         }
     }

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome to EasyRoute!</title>
+</head>
+<body style="font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f4f7fa; margin: 0; padding: 40px 0;">
+    <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+        
+        <!-- Header -->
+        <div style="background-color: #0ea5e9; padding: 30px; text-align: center;">
+            <h1 style="color: #ffffff; margin: 0; font-size: 26px; font-weight: 600; letter-spacing: 0.5px;">
+                🚚 EasyRoute
+            </h1>
+        </div>
+
+        <!-- Body -->
+        <div style="padding: 40px; color: #334155; line-height: 1.6; font-size: 16px;">
+            <h2 style="color: #1e293b; margin-top: 0; font-size: 20px;">Welcome Aboard, <span th:text="${name}">User</span>!</h2>
+            <p>Thank you for registering with EasyRoute. Your account has been successfully created.</p>
+            
+            <p>We are thrilled to have you join our next-gen smart logistics platform. You can now log into your dashboard to manage shipments, track deliveries, and optimize your freight operations!</p>
+            
+            <div style="text-align: center; margin: 35px 0;">
+                <a href="http://localhost:5173/login" style="background-color: #0ea5e9; color: #ffffff; text-decoration: none; padding: 12px 25px; border-radius: 6px; font-weight: 600; display: inline-block;">Login to Dashboard</a>
+            </div>
+            
+            <p style="margin-bottom: 0;">Sincerely,<br><strong>The EasyRoute Team</strong></p>
+        </div>
+
+        <!-- Footer -->
+        <div style="background-color: #f8fafc; padding: 25px; text-align: center; font-size: 13px; color: #64748b; border-top: 1px solid #e2e8f0;">
+            <p style="margin: 0 0 5px 0;">Need immediate assistance? Contact our support team at <a href="mailto:support@easyroute.com" style="color: #3b82f6;">support@easyroute.com</a></p>
+            <p style="margin: 0;">&copy; 2026 EasyRoute Logistics. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

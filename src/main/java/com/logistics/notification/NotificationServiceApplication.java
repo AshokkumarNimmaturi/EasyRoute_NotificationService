@@ -25,27 +25,27 @@ public class NotificationServiceApplication {
             checkProcess.waitFor();
 
             if ("true".equals(status)) {
-                System.out.println("✅ RabbitMQ is already running in Docker.");
+                System.out.println("[OK] RabbitMQ is already running in Docker.");
                 return;
             }
 
             if ("false".equals(status)) {
-                System.out.println("⚠️ RabbitMQ container exists but is stopped. Starting it now...");
+                System.out.println("[WARN] RabbitMQ container exists but is stopped. Starting it now...");
                 Process startProcess = Runtime.getRuntime().exec("docker start rabbitmq");
                 startProcess.waitFor();
-                System.out.println("✅ RabbitMQ started successfully.");
+                System.out.println("[OK] RabbitMQ started successfully.");
             } else {
-                System.out.println("⚠️ RabbitMQ container not found. Creating and starting a new one...");
+                System.out.println("[WARN] RabbitMQ container not found. Creating and starting a new one...");
                 Process createProcess = Runtime.getRuntime().exec("docker run -d --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management");
                 createProcess.waitFor();
-                System.out.println("✅ RabbitMQ created and started successfully.");
+                System.out.println("[OK] RabbitMQ created and started successfully.");
             }
 
             // Give RabbitMQ a few seconds to fully initialize before Spring AMQP tries to connect
             Thread.sleep(5000);
 
         } catch (Exception e) {
-            System.err.println("❌ Failed to automatically start RabbitMQ: " + e.getMessage());
+            System.err.println("[ERROR] Failed to automatically start RabbitMQ: " + e.getMessage());
         }
     }
 

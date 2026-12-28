@@ -36,8 +36,9 @@ public class EmailService {
             
             // Create a colourful HTML template with EasyRoute branding
             String htmlTemplate = "<div style=\"font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);\">"
-                    + "<div style=\"background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); padding: 25px; text-align: center;\">"
-                    + "<h1 style=\"color: #ffffff; margin: 0; font-size: 28px; letter-spacing: 1px;\">🚚 EasyRoute</h1>"
+                    + "<div style=\"background: linear-gradient(135deg, #07192b 0%, #163e63 100%); padding: 25px; text-align: center; border-bottom: 3px solid #f59e0b;\">"
+                    + "<h1 style=\"color: #ffffff; margin: 0; font-size: 28px; letter-spacing: 1px;\">Easy<span style=\"color: #fbbf24;\">Route</span></h1>"
+                    + "<div style=\"color: #cbd5e1; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px;\">Enterprise Logistics</div>"
                     + "</div>"
                     + "<div style=\"padding: 30px; background-color: #ffffff; color: #444444; line-height: 1.6; font-size: 16px;\">"
                     + htmlBody
